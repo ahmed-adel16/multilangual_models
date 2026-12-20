@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wayfinder · Travel dialogue lab</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:0 5% 30px;max-width:1240px;background:#f6f6f0;color:#133c39;font:16px/1.45 'Segoe UI',sans-serif}
+header,nav,footer,.row,.tools{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header{padding:22px 0;border-bottom:1px solid #ced9d2}b{font-size:22px;letter-spacing:-1px}small,footer{color:#49625e;font-size:14px}
+.logo{display:inline-block;background:#124a41;color:#fff;border-radius:11px;width:34px;line-height:34px;text-align:center;margin-right:8px}
+.hero{position:relative;padding:45px 0 35px}.hero div{width:59%}h1{font:normal clamp(42px,5vw,72px)/1 Georgia;letter-spacing:-.055em;margin:10px 0 15px}p{margin:0;color:#405c59;max-width:53ch}
+svg{position:absolute;bottom:0;right:0;width:38%;max-height:95%}.eyebrow{color:#216355;letter-spacing:.15em;font:bold 12px 'Segoe UI'}
+form,article{background:white;border:1px solid #d1ddd7;border-radius:18px;padding:23px;box-shadow:0 6px 18px #183d3207}
+button,select,.file{cursor:pointer;background:white;color:inherit;font:inherit;border:1px solid #c4d3cb;border-radius:10px;padding:10px 16px}
+.file{font-size:14px;padding:6px 11px}textarea{resize:vertical;color:#163835;font:20px/1.45 'Segoe UI';width:100%;border:none;margin:16px 0 8px;padding:0}
+:focus-visible,.file:focus-within{outline:3px solid #df9448;outline-offset:3px}
+button:hover,.file:hover{background:#e9f1eb}button:disabled{opacity:.55}button[type=submit]{background:#124e43;color:white;font-weight:600;padding:11px 23px}
+button[type=submit]:hover{background:#196656}nav{border-top:1px solid #d8e0dc;padding-top:16px}#clear{border:0}
+.tools{justify-content:flex-start;margin:17px 0 24px;font-size:14px}.tools button{border-radius:22px;padding:7px 14px;background:transparent}.tools button:hover{background:#e1ebe3}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:16px;margin:14px 0}
+article{border-top:4px solid #24866e;overflow-wrap:anywhere}article:nth-child(2){border-color:#d18342}article:nth-child(3){border-color:#6972aa}
+article p{font:24px/1.33 Georgia;color:#173d38;margin:18px 0;min-height:70px}h2{font-size:16px;margin:0}
+footer{border-top:1px solid #cddbd5;margin-top:28px;padding-top:18px}#status{overflow-wrap:anywhere;color:#854214}
+input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
+@media(max-width:750px){.hero div{width:100%}.hero{padding:24px 0}svg{display:none}form{padding:17px}nav select{width:100%}.tools{gap:7px}.tools button{padding:6px 10px}header small{font-size:12px}.tools small{width:100%}}
+</style></head>
+<body>
+<header><b><span class="logo">↗</span>Wayfinder</b><small>Dialogue lab &nbsp; / &nbsp; EN + FR</small></header>
+<main>
+<div class="hero"><div><span class="eyebrow">TRAVEL PLANNING</span>
+<h1>What would you ask next?</h1>
+<p>Describe a trip in English or French. Compare how three models ask for a missing detail about your train, taxi, hotel, restaurant or outing.</p></div>
+<svg viewBox="0 0 440 240" aria-hidden="true">
+<circle cx="300" cy="90" r="66" fill="#f6bb6e"/>
+<path fill="#d7e5d9" d="M5 220 112 83 150 128 215 35 330 173 382 125 440 222Z"/>
+<path fill="#fff" d="m182 82 33-47 37 45-29-12-9 10-13-9Z"/>
+<path d="M5 218Q85 108 210 165T435 177V240H5Z" fill="#8db8a2"/>
+<path d="M52 240V140M30 168l22-58 22 58ZM386 240V113M361 157l25-76 25 76Z" fill="#18594e" stroke="#18594e" stroke-width="5"/>
+<g transform="translate(85 140)"><path d="M0 0H215Q246 0 272 43Q279 57 249 57H0Z" fill="#fffaf0" stroke="#124a41" stroke-width="4"/>
+<path d="M0 42H268" stroke="#df773b" stroke-width="7"/><path d="M225 8H232L254 32H225Z" fill="#124a41"/>
+<path d="M16 20H205" stroke="#124a41" stroke-dasharray="23 9" stroke-width="16"/>
+<path d="M0 62H235" stroke="#133c39" stroke-width="9"/></g>
+<path d="M0 210H440V240H0Z" fill="#124a41"/><path d="M20 240a35 24 0 0 1 70 0m35 0a35 24 0 0 1 70 0m35 0a35 24 0 0 1 70 0m35 0a35 24 0 0 1 70 0" fill="#f6f6f0"/>
+</svg></div>
+<form id="form">
+<div class="row"><label for="question"><strong>Your travel request</strong></label><label class="file">↑ &nbsp; Upload .txt<input type="file" id="upload" accept=".txt,text/plain"></label></div>
+<textarea id="question" maxlength="2000" required rows="2" placeholder="I need a train to Cambridge on Friday."></textarea>
+<nav><select id="choice" aria-label="Model"><option value="all">Compare all three</option><option value="GRU">GRU</option><option value="Scratch">Custom Transformer</option><option value="MT0">mT0-small</option></select>
+<div class="row"><button type="reset" id="clear">Clear</button><button type="submit">Generate →</button></div></nav>
+</form>
+<div class="tools"><small>Try a request</small>
+<button data-q="I need a train to Cambridge on Friday.">Train · EN</button>
+<button data-q="Je cherche un restaurant dans le centre.">Restaurant · FR</button>
+<button data-q="I need a cheap hotel with parking.">Hotel · EN</button>
+<button data-q="Je voudrais prendre un taxi pour aller à la gare.">Taxi · FR</button>
+</div>
+<div id="status" role="status"></div><section id="results" aria-live="polite"></section>
+</main>
+<footer><span>Single-turn practice only. No live searches or bookings.</span><span>Multi3WOZ &nbsp; · &nbsp; 6,560 training pairs</span></footer>
+<script>
+const get = id => document.getElementById(id)
+const form=get('form'), box=get('question'), results=get('results'), notice=get('status')
+const upload=get('upload'), submit=form.querySelector('[type=submit]')
+const titles={GRU:'GRU',Scratch:'Custom Transformer',MT0:'mT0-small'}
+let run=0
+function resetResults(){
+  run++
+  results.replaceChildren()
+  notice.textContent=''
+  submit.disabled=false
+}
+form.onreset=resetResults
+box.oninput=resetResults
+get('choice').onchange=resetResults
+for(const button of document.querySelectorAll('[data-q]')){
+  button.onclick=()=>{resetResults(); upload.value=''; box.value=button.dataset.q; box.focus()}
+}
+upload.onchange=async()=>{
+  resetResults()
+  const file=upload.files[0]
+  if(!file)return
+  box.value=''
+  try{
+    if(file.size>8000 || !file.name.toLowerCase().endsWith('.txt'))throw Error()
+    const text=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer())
+    if(text.length>2000 || !text.trim())throw Error()
+    box.value=text
+    notice.textContent='Loaded '+file.name
+  }catch{notice.textContent='Use a UTF-8 .txt file with 1–2,000 characters.'}
+}
+form.onsubmit=async event=>{
+  event.preventDefault()
+  resetResults()
+  const id=run, text=box.value.trim(), choice=get('choice').value
+  if(!text){notice.textContent='Enter a travel request.'; return}
+  submit.disabled=true
+  notice.textContent='Generating follow-up questions. The first model load can take a minute.'
+  let shortened=false
+  for(const model of choice==='all'?{{names|tojson}}:[choice]){
+    const card=document.createElement('article')
+    card.innerHTML='<h2></h2><p>Generating…</p><small></small>'
+    card.querySelector('h2').textContent=titles[model]
+    results.append(card)
+    try{
+      const response=await fetch('/reply',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model,text})})
+      const data=await response.json()
+      if(!response.ok)throw Error(data.error)
+      card.querySelector('p').textContent=data.answer||'No question generated.'
+      card.querySelector('small').textContent=data.seconds+' s · includes loading'
+      shortened ||= data.shortened
+    }catch(error){card.querySelector('p').textContent='Could not generate. '+error.message}
+    if(id!==run)return
+  }
+  notice.textContent=(shortened?'Input shortened to 80 tokens. ':'')+'Check whether the question asks for information you haven’t given yet.'
+  submit.disabled=false
+}
+</script>
+</body></html>

@@ -1,0 +1,7 @@
+torch==2.12.0
+transformers==5.8.0
+sentencepiece
+matplotlib
+nbformat
+jupyter
+Flask
